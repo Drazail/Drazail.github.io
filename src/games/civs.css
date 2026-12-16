@@ -1,0 +1,50 @@
+.frame[data-app='orbit'] .arcade {
+  --accent: #8ceecb;
+  gap: 7px;
+}
+.frame[data-app='orbit'] .play-area {
+  width: min(100%, max(208px, (100cqh - 310px) * 1.714));
+}
+.civ-sliders {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 18px;
+  margin: 4px auto 6px;
+}
+.civ-sliders label {
+  padding: 0;
+  font: 12px var(--mono);
+  color: var(--accent);
+  min-width: 0;
+}
+.civ-sliders input {
+  display: block;
+  width: 100%;
+  accent-color: var(--accent);
+  margin: 0;
+  height: 20px;
+  cursor: pointer;
+}
+@container (max-height:350px) and (min-width:490px) {
+  .frame[data-app='orbit'] .arcade {
+    grid-template-columns: 48% 1fr;
+    gap: 3px 10px;
+  }
+  .world-panel {
+    grid-column: 2;
+  }
+  .frame[data-app='orbit'] .play-area {
+    width: 80%;
+    grid-row: 1 / span 4;
+  }
+  .frame[data-app='orbit'] p.hint {
+    grid-column: 1;
+    grid-row: 5;
+  }
+  .frame[data-app='orbit'] .controls {
+    grid-row: 4 / span 2;
+  }
+  .frame[data-app='orbit'] .hint {
+    font-size: 11px;
+  }
+}

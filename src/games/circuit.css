@@ -1,0 +1,29 @@
+.frame[data-app='bolt'] .arcade {
+  --accent: #ffd675;
+}
+.arcade .matrix .wire {
+  background: #292841;
+  color: #9189ac;
+  box-shadow:
+    inset 2px 2px #484364,
+    inset -2px -2px #181629;
+}
+.arcade .matrix .wire svg {
+  width: 100%;
+  height: 100%;
+}
+.arcade .matrix .powered {
+  background: #14333d;
+  color: #4ff8ca;
+  box-shadow:
+    inset 2px 2px #365865,
+    inset -2px -2px #0e1d2e;
+}
+.arcade .matrix .source {
+  background: #885530;
+  color: #ffdb69;
+  box-shadow: inset 0 0 0 2px #ffbe60;
+}
+.arcade .matrix .wire:hover {
+  filter: brightness(1.25);
+}

@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://drazail.github.io/barsava/sitemap.xml

@@ -1,0 +1,65 @@
+name: Portfolio
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      publish: ${{ steps.writing.outputs.publish }}
+    env:
+      WRITING: ${{ vars.WRITING_REPO || 'Drazail/writing' }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - name: Check public writing repository
+        id: writing
+        run: node scripts/revision.mjs
+      - uses: actions/checkout@v6
+        if: steps.writing.outputs.publish == 'true' && steps.writing.outputs.revision != ''
+        with:
+          repository: ${{ env.WRITING }}
+          ref: ${{ steps.writing.outputs.revision }}
+          path: writing-source
+          sparse-checkout: posts
+          persist-credentials: false
+      - name: Build static site
+        if: steps.writing.outputs.publish == 'true'
+        run: |
+          npm ci
+          npm run build
+          echo "${{ steps.writing.outputs.revision }}" > dist/writing-revision.txt
+      - uses: actions/upload-pages-artifact@v4
+        if: steps.writing.outputs.publish == 'true'
+        with:
+          path: dist
+  deploy:
+    needs: build
+    if: needs.build.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

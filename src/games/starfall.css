@@ -1,0 +1,88 @@
+.arcade .stars {
+  grid-template-columns: auto auto;
+  justify-content: center;
+  gap: clamp(12px, 5cqw, 32px);
+  --cell: min(10cqw, max(22px, (100cqh - 196px) / 11), 46px);
+}
+.skygrid {
+  display: grid;
+  grid-template-columns: repeat(6, var(--cell));
+  grid-auto-rows: var(--cell);
+}
+.skygrid > div:not(.veil) {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(#34304b 3%, #131129 5%);
+  border: 1px solid #1d1a36;
+}
+.gem {
+  width: 91%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, currentColor 20%, #130b27);
+  border: 1px solid currentColor;
+  box-shadow:
+    inset -2px -2px #0f071964,
+    inset 2px 2px #ffffff20;
+  border-radius: 15%;
+}
+.g1 {
+  color: #ffdd69;
+}
+.g2 {
+  color: #a68aff;
+}
+.g3 {
+  color: #54deff;
+}
+.g4 {
+  color: #ff89b1;
+}
+.g5 {
+  color: #82efaf;
+}
+.ghost .gem {
+  opacity: 0.28;
+  border-style: dashed;
+}
+.falling .gem {
+  box-shadow: 0 0 5px currentColor;
+}
+.burst .gem {
+  background: white;
+  transform: scale(0.8);
+  box-shadow: 0 0 16px white;
+}
+.telemetry {
+  display: grid;
+  justify-items: center;
+  color: #baacd8;
+  gap: clamp(5px, 1.8cqh, 16px);
+  text-align: center;
+}
+.telemetry b {
+  display: block;
+  font: 26px/1 var(--pixel);
+  color: #ffdf8e;
+}
+.forecast > div {
+  display: grid;
+  place-items: center;
+  width: var(--cell);
+  height: var(--cell);
+}
+.stars + .controls button:not(:last-child) {
+  font: 22px/1 Arial;
+}
+@container (max-height:350px) and (min-width:490px) {
+  .arcade .stars {
+    --cell: max(16px, (100cqh - 38px)/11);
+  }
+  .telemetry {
+    gap: 3px;
+  }
+  .telemetry b {
+    font-size: 20px;
+  }
+}

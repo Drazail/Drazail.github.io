@@ -1,0 +1,71 @@
+.frame[data-app='echo'] .arcade {
+  --accent: #cba7ff;
+}
+.arcade .matrix button {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  touch-action: manipulation;
+  user-select: none;
+  cursor: pointer;
+}
+.arcade .matrix svg {
+  width: 72%;
+  shape-rendering: crispEdges;
+}
+.arcade .matrix .unseen,
+.arcade .matrix .charted {
+  background: #504582;
+  box-shadow:
+    inset 2px 2px #8476c1,
+    inset -2px -2px #362959;
+}
+.arcade .matrix .unseen::before {
+  content: '';
+  width: 3px;
+  height: 3px;
+  background: #b1a7ec;
+  box-shadow:
+    -6px 5px #7568aa,
+    5px -4px #948ac0;
+}
+.arcade .matrix .unseen:nth-child(3n)::before {
+  transform: rotate(90deg);
+  background: #ffe8ff;
+}
+.arcade .matrix .unseen:hover,
+.arcade .matrix .charted {
+  background: #7561aa;
+}
+.arcade .matrix .scanned,
+.arcade .matrix .charted {
+  font: clamp(18px, 6cqw, 30px) / 1 var(--pixel);
+  color: #ff985f;
+}
+.arcade .matrix .scanned {
+  background: #211e3c;
+}
+.arcade .matrix .n1 {
+  color: #8ae3ff;
+}
+.arcade .matrix .n2 {
+  color: #89edab;
+}
+.arcade .matrix .n3 {
+  color: #ff8bb7;
+}
+.arcade .matrix .n4 {
+  color: #d08fff;
+}
+.arcade .matrix .rift {
+  background: #332450;
+  color: #dda5ff;
+}
+.arcade .matrix .hit {
+  background: #b82856;
+  color: #fff;
+}
+.arcade .controls [aria-pressed='true'] {
+  background: #ffe184;
+  color: #302042;
+}

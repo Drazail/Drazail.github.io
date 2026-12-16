@@ -1,0 +1,21 @@
+.frame[data-app='pip'] .arcade {
+  --accent: #ffce83;
+}
+.frame[data-app='pip'] .arcade .controls button {
+  touch-action: none;
+  user-select: none;
+  min-height: 48px;
+  font-size: 19px;
+}
+.frame[data-app='pip'] .arcade .controls button:active {
+  color: var(--accent);
+}
+@container (max-height:350px) and (min-width:490px) {
+  .frame[data-app='pip'] .arcade {
+    grid-template-columns: 51% 1fr;
+  }
+  .frame[data-app='pip'] .arcade .controls button {
+    min-height: 34px;
+    font-size: 15px;
+  }
+}
