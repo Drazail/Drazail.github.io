@@ -170,6 +170,7 @@ export function Reader({ page, purifier }: { page: Page; purifier: typeof DOMPur
         <a href={links.notebook}>Notebook</a>
         <a href={links.library}>Library</a>
         <a href="/LB/">LightBound</a>
+        <a href="/folio/">Folio</a>
         <a href={github}>GitHub</a>
       </nav>
       {page.app === 'about' && <Bio />}

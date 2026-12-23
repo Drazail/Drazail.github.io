@@ -47,11 +47,12 @@ test('the sitemap leads to readable, canonical HTML without running JavaScript',
 })
 
 test('standalone apps are included byte for byte', async () => {
-  for (const dir of ['LB', 'react-hash-demo']) {
+  for (const dir of ['LB', 'react-hash-demo', 'public/folio']) {
     for (const item of await readdir(dir, { recursive: true, withFileTypes: true })) {
       if (!item.isFile()) continue
       const path = item.parentPath + '/' + item.name
-      assert.ok((await readFile(path)).equals(await readFile('dist/' + path)), path)
+      const target = 'dist/' + path.replace(/^public[\\/]/, '')
+      assert.ok((await readFile(path)).equals(await readFile(target)), path)
     }
   }
 })
@@ -73,7 +74,39 @@ test('desktop and touch controls', async (t) => {
   const window = page.locator('.frame.active')
   const button = (name) => page.getByRole('button', { name, exact: true }).first()
   const shortcut = (name) => page.locator('.shortcuts').getByText(name).click()
+  assert.equal(await page.locator('.frame, .tasks button').count(), 0)
+  await shortcut('Library')
+  await page.waitForURL(url + 'library/')
+  await page.goBack()
+  await window.waitFor({ state: 'hidden' })
+  await button('Start').click()
+  await button('Replay boot').click()
+  await page.locator('.boot').waitFor({ state: 'hidden' })
+  assert.equal(await page.locator('.frame, .tasks button').count(), 0)
+  await shortcut('About Me')
   await window.getByText('Drazail').waitFor()
+  assert.equal(
+    await page.evaluate(() =>
+      performance.getEntriesByType('resource').some((r) => r.name.includes('/folio/')),
+    ),
+    false,
+  )
+  const [folio] = await Promise.all([page.waitForEvent('popup'), shortcut('Folio')])
+  folio.setDefaultTimeout(5000)
+  folio.on('pageerror', (e) => errors.push(e.message))
+  await folio.locator('.welcome').waitFor()
+  assert.equal(new URL(folio.url()).pathname, '/folio/')
+  const assets = await folio.evaluate(() =>
+    performance.getEntriesByType('resource').map((r) => r.name),
+  )
+  assert.ok(!assets.some((url) => /Dashboard-|Dialog-|\.woff2|\/fa-/.test(url)))
+  await folio.locator('.welcome-top button').click()
+  await folio.locator('.preference-fields select').first().selectOption('fa')
+  await folio.locator('html[lang="fa-IR"][dir="rtl"]').waitFor()
+  await folio.locator('.preference-fields .main').click()
+  await folio.locator('.demo-link').click()
+  await folio.locator('.language-switch').waitFor()
+  await folio.close()
   assert.equal(await page.locator('a[href*="react-hash-demo"],iframe').count(), 0)
   const repositories = ['react-hash', 'react-native-hash']
   for (const name of repositories) {
@@ -278,13 +311,25 @@ test('desktop and touch controls', async (t) => {
     phone.setDefaultTimeout(3500)
     phone.on('pageerror', (e) => errors.push(e.message))
     await phone.goto(url)
-    await phone.locator('.frame.active').waitFor()
+    await phone.locator('.shortcuts').waitFor()
     assert.equal(await phone.locator('.boot').count(), 0)
+    assert.equal(await phone.locator('.frame, .tasks button').count(), 0)
+    await phone.locator('.shortcuts').getByText('About Me').tap()
+    await phone.locator('.frame.active').waitFor()
     assert.equal(
       await phone.locator('.interior').evaluate((el) => el.scrollWidth > el.clientWidth),
       false,
     )
     await phone.getByLabel('Close', { exact: true }).tap()
+    const folioLink = phone.locator('.shortcuts a[href="/folio/"]')
+    assert.ok(await folioLink.isVisible())
+    if (width === 320) {
+      const [mobile] = await Promise.all([phone.waitForEvent('popup'), folioLink.tap()])
+      mobile.setDefaultTimeout(5000)
+      await mobile.locator('.welcome').waitFor()
+      assert.ok(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+      await mobile.close()
+    }
     const point = phone.locator('[data-character="orbit"]')
     await point.tap()
     assert.equal(await point.getAttribute('data-revealed'), 'true')

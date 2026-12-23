@@ -6,6 +6,12 @@ A static React desktop for GitHub Pages. The portfolio lives in `src/`. Vite cop
 
 Use Node 24 and run `npm ci`, then `npm run dev`. For a production preview, run `npm run build` and `npm run preview`. Run `npm test` after building to check the copied files and browser interactions. The browser tests use installed Chrome through Playwright.
 
+## Folio
+
+The desktop and Start menu open [Folio](https://github.com/Drazail/Folio) in a separate tab at `/folio/`. Opening the portfolio downloads no bookkeeping code.
+
+To refresh this standalone app, run `npm ci` and `npm run build:pages` in the Folio repository. Replace `public/folio/` with the contents of `dist-pages/site/`, including its license files. Keep the separate `precompressed/` directory out of this repository. GitHub Pages handles gzip on the server. Run `npm run build` and `npm test` here before publishing.
+
 ## Publishing
 
 Select **GitHub Actions** in the repository’s **Settings → Pages → Build and deployment** before publishing the source branch. A push to `master` or a manual run of the Portfolio workflow builds and deploys the site. See [GitHub’s guide to Pages workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).

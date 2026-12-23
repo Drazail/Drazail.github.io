@@ -271,7 +271,8 @@ main,
     pointer-events: auto;
   }
   .shortcuts [data-shortcut='hash'],
-  .shortcuts [data-shortcut='nativeHash'] {
+  .shortcuts [data-shortcut='nativeHash'],
+  .shortcuts [data-shortcut='folio'] {
     position: absolute;
     right: 0;
     width: 110px;
@@ -280,6 +281,9 @@ main,
   }
   .shortcuts [data-shortcut='nativeHash'] {
     top: 104px;
+  }
+  .shortcuts [data-shortcut='folio'] {
+    top: 208px;
   }
 }
 .frame,
@@ -1021,10 +1025,12 @@ small {
   .shortcuts {
     inset: 10px 4px auto;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    /* Five short labels on top, four wider project links below. */
+    grid-template-columns: repeat(20, minmax(0, 1fr));
     gap: 2px;
   }
   .shortcuts > * {
+    grid-column: span 4;
     width: 100%;
     height: 68px;
     justify-content: flex-start;
@@ -1039,7 +1045,10 @@ small {
     font-size: clamp(11px, 3vw, 13px);
     line-height: 1.15;
   }
-  .shortcuts a:not([data-route]) {
+  .shortcuts > :nth-child(n + 6) {
+    grid-column: span 5;
+  }
+  .shortcuts a:not([data-route], [data-shortcut]) {
     display: none;
   }
   .frame.active {

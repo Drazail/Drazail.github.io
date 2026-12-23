@@ -1,5 +1,22 @@
 // Sixteen-pixel sprites, drawn at whole-number scales wherever possible.
 const sprites = {
+  folio: `
+...kkkkkkkkkkk..
+..kvvvvvvvvvvlk.
+.kvlklllllllllk.
+.kvlklwwwwwwwlk.
+.kvlklwwwwwwllk.
+.kvlklwwllllllk.
+.kvlklwwwwwlllk.
+.kvlklwwwwllllk.
+.kvlklwwllllllk.
+.kvlklwwllllllk.
+.kvlklllllllllk.
+.kllkkkkkkkkkkk.
+.kkwwwwwwkyyksk.
+.kssssssskyyksk.
+..kkkkkkkykykk..
+.........k.k....`,
   nova: `
 ...kkk....kkk...
 ..kwwwk..kwwwk..

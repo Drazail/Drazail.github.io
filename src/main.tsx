@@ -134,14 +134,15 @@ function WindowFrame({ id, note, layer, active, menu, focus, hide, close }: Wind
 const visitorIds = Object.keys(visitors) as Visitor[]
 const skipMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const initial = pageAt(location.pathname)
+const initialWindows = initial === home ? [] : [initial.app]
 const shortcuts: Partial<Record<App, string>> = { ...links, lightbound: '/LB/' }
 function Desktop() {
   const [boot, setBoot] = useState(!skipMotion && initial === home)
   const [menu, setMenu] = useState(false)
   const [revealed, setRevealed] = useState<Visitor>()
   const touch = useRef(false)
-  const [opened, setOpened] = useState<App[]>([initial.app])
-  const [stack, setStack] = useState<App[]>([initial.app])
+  const [opened, setOpened] = useState<App[]>(initialWindows)
+  const [stack, setStack] = useState<App[]>(initialWindows)
   const [note, setNote] = useState<Page>(initial.app === 'notebook' ? initial : notebook)
   const { theme, sound, toggle, discoveries, discover } = usePrefs()
   const [reward, showReward] = useState(false)
@@ -185,7 +186,11 @@ function Desktop() {
   }
   useEffect(() => {
     function restore() {
-      navigate(pageAt(location.pathname))
+      const page = pageAt(location.pathname)
+      if (page === home) {
+        setStack([])
+        setMenu(false)
+      } else navigate(page)
     }
     function key(e: KeyboardEvent) {
       if (boot || e.key !== 'Escape') return
@@ -218,6 +223,18 @@ function Desktop() {
       </button>
     )
   }
+  const folio = (
+    <a
+      href="/folio/"
+      data-shortcut="folio"
+      onClick={() => setMenu(false)}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <Icon name="folio" size={48} />
+      <span>Folio</span>
+    </a>
+  )
   const git = (
     <a href={github} onClick={() => setMenu(false)} target="_blank" rel="noopener noreferrer">
       <Icon name="github" size={44} />
@@ -271,6 +288,7 @@ function Desktop() {
         >
           <nav aria-label="Desktop shortcuts" className="shortcuts">
             {launcherIds.filter((id) => id !== 'settings').map(shortcut)}
+            {folio}
             {git}
           </nav>
           <div className="constellation">
@@ -313,6 +331,7 @@ function Desktop() {
           <nav className="menu" aria-label="Start menu">
             <strong>Drazail</strong>
             {launcherIds.map(shortcut)}
+            {folio}
             {git}
             <hr />
             <button
@@ -328,8 +347,8 @@ function Desktop() {
               onClick={() => {
                 setMenu(false)
                 setBoot(true)
-                setOpened(['about'])
-                setStack(['about'])
+                setOpened([])
+                setStack([])
               }}
             >
               <Icon name="star" />
